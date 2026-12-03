@@ -13,6 +13,18 @@
         </QueryParams>
     </Remove>
     <AssignVariable>
+        <Name>flow.target_base_url</Name>
+        <Ref>target.url</Ref>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.target_action</Name>
+        <Value>generateContent</Value>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.target_mode</Name>
+        <Value>REST</Value>
+    </AssignVariable>
+    <AssignVariable>
         <Name>flow.model_jsonpath</Name>
         <Template>$[?(@.attributes[0].name=='tier' &amp;&amp; @.attributes[0].value=='{decision.classification}')].llmOperations[0].model</Template>
     </AssignVariable>
@@ -21,16 +33,12 @@
         <Template>{jsonPath(flow.model_jsonpath,verifyapikey.VA-VerifyAPIKey.apiproduct.developer.llmQuota.filteredConfigs,false)}</Template>
     </AssignVariable>
     <AssignVariable>
-        <Name>flow.target_mode</Name>
-        <Value>REST</Value>
-    </AssignVariable>
-    <AssignVariable>
         <Name>target.copy.pathsuffix</Name>
         <Value>false</Value>
     </AssignVariable>
     <AssignVariable>
         <Name>target.url</Name>
-        <Template>{target.url}{flow.routed.model}:generateContent</Template>
+        <Template>{flow.target_base_url}{flow.routed.model}:{flow.target_action}</Template>
     </AssignVariable>
     <AssignTo createNew="false" transport="http" type="request"/>
 </AssignMessage>

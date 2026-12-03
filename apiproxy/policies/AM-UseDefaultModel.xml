@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage async="false" continueOnError="false" enabled="true" name="AM-UseDefaultModel">
+    <DisplayName>AM-UseDefaultModel</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <AssignVariable>
+        <Name>flow.routed.model</Name>
+        <Template>{firstnonnull(verifyapikey.VA-VerifyAPIKey.apiproduct.default_model,verifyapikey.VA-VerifyAPIKey.default_model)}</Template>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.routing_source</Name>
+        <Value>apiproduct-default-model</Value>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>target.url</Name>
+        <Template>{flow.target_base_url}{flow.routed.model}:{flow.target_action}</Template>
+    </AssignVariable>
+    <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

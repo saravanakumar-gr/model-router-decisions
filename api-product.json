@@ -2,7 +2,13 @@
   "name": "model-router-decisions-product",
   "displayName": "Model Router Decisions Product",
   "approvalType": "auto",
-  "description": "API Product for Gemini Decisions API Model Router with LLM Operations defining allowed models and complexity tier (simple/medium/complex) custom attributes.",
+  "description": "API Product for Gemini Decisions API Model Router with LLM Operations defining allowed models, complexity tier (simple/medium/complex) attributes, and a default_model fallback attribute.",
+  "attributes": [
+    {
+      "name": "default_model",
+      "value": "gemini-3.5-flash-lite"
+    }
+  ],
   "environments": [
     "<YOUR_APIGEE_ENV>"
   ],

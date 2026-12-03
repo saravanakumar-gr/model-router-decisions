@@ -13,8 +13,8 @@
                 <Condition>flow.target_mode != "SSE"</Condition>
             </Step>
             <Step>
-                <Name>RF-ModelNotAllowed</Name>
-                <Condition>(flow.routed.model = null) or (flow.routed.model = "")</Condition>
+                <Name>AM-UseDefaultModel</Name>
+                <Condition>(flow.routed.model = null) or (flow.routed.model = "") or (flow.routed.model = "[]")</Condition>
             </Step>
         </Request>
         <Response>

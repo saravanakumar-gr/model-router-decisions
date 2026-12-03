@@ -12,10 +12,10 @@ It uses the **Gemini Decisions API** (`gemini-decision-1`) as a fast, zero-outpu
 
 ### Key Highlights
 * **Zero-Output-Token Classification**: Uses `gemini-decision-1` (`https://generativelanguage.googleapis.com/v1beta/decisions`) to classify prompt complexity into `simple`, `medium`, or `complex` with calibrated confidence scores.
-* **API Product LLM Operations Governance**: Allowed models, token quotas, and `tier` (`simple` / `medium` / `complex`) mappings live directly in [`api-product.json`](./api-product.json). Different API Products can expose different model tiers without modifying the proxy, and disallowed tiers return `403 Forbidden`.
+* **API Product LLM Operations Governance**: Allowed models, token quotas, and `tier` (`simple` / `medium` / `complex`) mappings live directly in [`api-product.json`](./api-product.json), along with an API Product-level `default_model` custom attribute used as the fallback if a classified tier is not configured for that product. Different API Products can expose different model tiers and defaults without modifying the proxy.
 * **Single TargetEndpoint for REST & SSE**: Dynamically rewrites `https://<VERTEX_ENDPOINT>/v1/projects/<YOUR_GCP_PROJECT_ID>/locations/<VERTEX_REGION>/publishers/google/models/` to either `<model>:generateContent` (REST) or `<model>:streamGenerateContent?alt=sse` (SSE).
 * **Keyless Google Cloud Authentication**: Uses Apigee's native `<GoogleAccessToken>` for both the Gemini Decisions API and Vertex AI.
-* **Out-of-the-Box Policies Only**: Built entirely with native Apigee policies (`VerifyAPIKey`, `ExtractVariables`, `AssignMessage`, `ServiceCallout`, `RaiseFault`) for easy maintenance.
+* **Out-of-the-Box Policies Only**: Built entirely with native Apigee policies (`VerifyAPIKey`, `ExtractVariables`, `AssignMessage`, `ServiceCallout`) for easy maintenance.
 
 ---
 
@@ -23,7 +23,7 @@ It uses the **Gemini Decisions API** (`gemini-decision-1`) as a fast, zero-outpu
 
 1. **Authenticate & Load Allowed Models**: Apigee validates `x-api-key` against the API Product and loads the caller's authorized **LLM Operations** (along with each model's `tier` custom attribute).
 2. **Classify Prompt**: Apigee extracts the prompt (supporting both shorthand `{"prompt": "..."}` and standard Vertex Gemini `{"contents": [...]}` payloads) and calls `gemini-decision-1` via the Gemini Decisions API to classify it as `simple`, `medium`, or `complex`.
-3. **Resolve Model & Rewrite Target URL**: Apigee matches the classified tier against the API Product's allowed LLM Operations (returning `403` if that tier is not enabled for the product) and rewrites the single Vertex AI target URL for either **REST** (`:generateContent`) or **SSE** (`:streamGenerateContent?alt=sse`).
+3. **Resolve Model & Rewrite Target URL**: Apigee matches the classified tier against the API Product's allowed LLM Operations (falling back to the API Product's `default_model` custom attribute if that tier is not enabled for the product) and rewrites the single Vertex AI target URL for either **REST** (`:generateContent`) or **SSE** (`:streamGenerateContent?alt=sse`).
 4. **Return Response with Routing Metadata**: The Vertex AI response (JSON or `text/event-stream`) is returned to the caller with `X-Classifier-Model`, `X-Model-Classification`, `X-Decision-Confidence`, `X-Decision-Probabilities`, `X-Routed-Model`, `X-Target-Mode`, and `X-API-Product` headers.
 
 ---

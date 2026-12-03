@@ -11,7 +11,7 @@
         <Policy>EV-ParseDecisionResponse</Policy>
         <Policy>AM-RewriteTargetUrl-REST</Policy>
         <Policy>AM-RewriteTargetUrl-SSE</Policy>
-        <Policy>RF-ModelNotAllowed</Policy>
+        <Policy>AM-UseDefaultModel</Policy>
         <Policy>AM-SetResponseHeaders</Policy>
     </Policies>
     <ProxyEndpoints>

@@ -2,6 +2,10 @@
 <AssignMessage async="false" continueOnError="false" enabled="true" name="AM-SetResponseHeaders">
     <DisplayName>AM-SetResponseHeaders</DisplayName>
     <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <AssignVariable>
+        <Name>flow.default_routing_source</Name>
+        <Value>apiproduct-llm-operations</Value>
+    </AssignVariable>
     <Set>
         <Headers>
             <Header name="X-Classifier-Model">gemini-decision-1</Header>
@@ -12,7 +16,7 @@
             <Header name="X-Routed-Model">{flow.routed.model}</Header>
             <Header name="X-Target-Mode">{flow.target_mode}</Header>
             <Header name="X-API-Product">{verifyapikey.VA-VerifyAPIKey.apiproduct.name}</Header>
-            <Header name="X-Routing-Source">apiproduct-llm-operations</Header>
+            <Header name="X-Routing-Source">{firstnonnull(flow.routing_source,flow.default_routing_source)}</Header>
             <Header name="Cache-Control">no-cache</Header>
             <Header name="X-Accel-Buffering">no</Header>
         </Headers>
