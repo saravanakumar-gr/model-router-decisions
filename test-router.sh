@@ -89,7 +89,7 @@ fi
 
 echo ""
 echo "==> Test 5: SIMPLE Prompt (SSE via ?alt=sse -> gemini-3.5-flash-lite)"
-curl -s -N -D "${HEADERS_TMP}" -o "${BODY_TMP}" -X POST "${ROUTER_URL}?alt=sse" \
+curl -s -N --http1.1 -D "${HEADERS_TMP}" -o "${BODY_TMP}" -X POST "${ROUTER_URL}?alt=sse" \
   -H "x-api-key: ${API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Count from 1 to 5 in English words."}'
@@ -105,10 +105,10 @@ fi
 
 echo ""
 echo "==> Test 6: COMPLEX Prompt (SSE via ?alt=sse -> gemini-4-argon)"
-curl -s -N -D "${HEADERS_TMP}" -o "${BODY_TMP}" -X POST "${ROUTER_URL}?alt=sse" \
+curl -s -N --http1.1 -D "${HEADERS_TMP}" -o "${BODY_TMP}" -X POST "${ROUTER_URL}?alt=sse" \
   -H "x-api-key: ${API_KEY}" \
   -H "Content-Type: application/json" \
-  -d '{"prompt":"Design a multi-region active-active distributed ledger with Byzantine fault tolerance and summarize safety/liveness properties in 4 concise bullets."}'
+  -d '{"prompt":"Design a multi-region active-active distributed ledger with Byzantine fault tolerance and summarize safety and liveness properties in 4 concise bullets.","generationConfig":{"temperature":0.2,"maxOutputTokens":512,"thinkingConfig":{"thinkingLevel":"LOW"}}}'
 
 if grep -iq "content-type: text/event-stream" "${HEADERS_TMP}" && grep -iq "x-routed-model: gemini-4-argon" "${HEADERS_TMP}" && grep -q "^data:" "${BODY_TMP}"; then
   echo "    [PASS] COMPLEX SSE streamed text/event-stream from gemini-4-argon."
