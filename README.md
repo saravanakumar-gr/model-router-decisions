@@ -1,8 +1,8 @@
-# Apigee AI Model Router (Gemini Decisions API + API Product LLM Operations)
+# Apigee AI Model Router using Gemini Decisions API
 
-This repository demonstrates a lightweight, **100% declarative (out-of-the-box Apigee policies, zero JavaScript, zero KVM)** AI Model Router in Apigee X (`model-router-decisions`).
+This repository demonstrates a lightweight AI Model Router in Apigee X using the [Gemini Decisions API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/).
 
-It uses the **Gemini Decisions API** (`gemini-decision-1`) as a fast, zero-output-token classifier, resolves allowed models and tier mappings directly from **API Product LLM Operations**, and dynamically rewrites a **single Vertex AI TargetEndpoint URL** that supports both **REST** and **SSE streaming**.
+It uses the Gemini Decisions API (`gemini-decision-1`) as a fast, zero output token classifier, resolves allowed models and tier mappings directly from configurable **API Product LLM Operations**, and dynamically rewrites a single **Gemini Platform (formerly Vertex AI)** TargetEndpoint URL that supports both REST and SSE streaming.
 
 | Complexity Tier (`tier` attribute) | Tier Role | Allowed Target Model |
 | :--- | :--- | :--- |
@@ -11,11 +11,11 @@ It uses the **Gemini Decisions API** (`gemini-decision-1`) as a fast, zero-outpu
 | **`complex`** | High-Reasoning & Flagship Tier | **Gemini 4 Argon** (`gemini-4-argon`) |
 
 ### Key Highlights
-* **Zero-Output-Token Classification**: Uses `gemini-decision-1` (`https://generativelanguage.googleapis.com/v1beta/decisions`) to classify prompt complexity into `simple`, `medium`, or `complex` with calibrated confidence scores.
-* **API Product LLM Operations Governance**: Allowed models, token quotas, and `tier` (`simple` / `medium` / `complex`) mappings live directly in [`api-product.json`](./api-product.json), along with an API Product-level `default_model` custom attribute used as the fallback if a classified tier is not configured for that product. Different API Products can expose different model tiers and defaults without modifying the proxy.
+* **Zero output token classification**: Uses `gemini-decision-1` (`https://generativelanguage.googleapis.com/v1beta/decisions`) to classify prompt complexity into `simple`, `medium`, or `complex` with calibrated confidence scores.
+* **API Product LLM Operations Governance**: Allowed models, token quotas, and `tier` (`simple` / `medium` / `complex`) mappings live directly in [`api-product.json`](./api-product.json), along with an API Product level `default_model` custom attribute used as the fallback if a classified tier is not configured for that product. Different API Products can expose different model tiers and defaults without modifying the proxy.
 * **Single TargetEndpoint for REST & SSE**: Dynamically rewrites `https://<VERTEX_ENDPOINT>/v1/projects/<YOUR_GCP_PROJECT_ID>/locations/<VERTEX_REGION>/publishers/google/models/` to either `<model>:generateContent` (REST) or `<model>:streamGenerateContent?alt=sse` (SSE).
 * **Keyless Google Cloud Authentication**: Uses Apigee's native `<GoogleAccessToken>` for both the Gemini Decisions API and Vertex AI.
-* **Out-of-the-Box Policies Only**: Built entirely with native Apigee policies (`VerifyAPIKey`, `ExtractVariables`, `AssignMessage`, `ServiceCallout`) for easy maintenance.
+* **Out of the box Policies Only**: Built entirely with native Apigee policies (`VerifyAPIKey`, `ExtractVariables`, `AssignMessage`, `ServiceCallout`) for easy maintenance.
 
 ---
 
