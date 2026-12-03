@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RaiseFault async="false" continueOnError="false" enabled="true" name="RF-ModelNotAllowed">
+    <DisplayName>RF-ModelNotAllowed</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <FaultResponse>
+        <Set>
+            <Headers>
+                <Header name="Content-Type">application/json</Header>
+                <Header name="X-Classifier-Model">gemini-decision-1</Header>
+                <Header name="X-Model-Classification">{decision.classification}</Header>
+                <Header name="X-API-Product">{verifyapikey.VA-VerifyAPIKey.apiproduct.name}</Header>
+            </Headers>
+            <Payload contentType="application/json">{
+  "error": {
+    "code": 403,
+    "status": "PERMISSION_DENIED",
+    "message": "No allowed LLM operation configured in API product '{verifyapikey.VA-VerifyAPIKey.apiproduct.name}' for classified tier '{decision.classification}'."
+  }
+}</Payload>
+            <StatusCode>403</StatusCode>
+            <ReasonPhrase>Forbidden</ReasonPhrase>
+        </Set>
+    </FaultResponse>
+</RaiseFault>

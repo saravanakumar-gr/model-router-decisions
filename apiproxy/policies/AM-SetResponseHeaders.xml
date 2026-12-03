@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage async="false" continueOnError="false" enabled="true" name="AM-SetResponseHeaders">
+    <DisplayName>AM-SetResponseHeaders</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <Set>
+        <Headers>
+            <Header name="X-Classifier-Model">gemini-decision-1</Header>
+            <Header name="X-Decision-HTTP-Status">{decisionsResponse.status.code}</Header>
+            <Header name="X-Model-Classification">{decision.classification}</Header>
+            <Header name="X-Decision-Confidence">{decision.confidence}</Header>
+            <Header name="X-Decision-Probabilities">{decision.probabilities}</Header>
+            <Header name="X-Routed-Model">{flow.routed.model}</Header>
+            <Header name="X-Target-Mode">{flow.target_mode}</Header>
+            <Header name="X-API-Product">{verifyapikey.VA-VerifyAPIKey.apiproduct.name}</Header>
+            <Header name="X-Routing-Source">apiproduct-llm-operations</Header>
+            <Header name="Cache-Control">no-cache</Header>
+            <Header name="X-Accel-Buffering">no</Header>
+        </Headers>
+    </Set>
+    <AssignTo createNew="false" transport="http" type="response"/>
+</AssignMessage>

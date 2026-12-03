@@ -1,0 +1,180 @@
+{
+  "name": "model-router-decisions-product",
+  "displayName": "Model Router Decisions Product",
+  "approvalType": "auto",
+  "description": "API Product for Gemini Decisions API Model Router with LLM Operations defining allowed models and complexity tier (simple/medium/complex) custom attributes.",
+  "environments": [
+    "<YOUR_APIGEE_ENV>"
+  ],
+  "operationGroup": {
+    "operationConfigType": "proxy",
+    "operationConfigs": [
+      {
+        "apiSource": "model-router-decisions",
+        "operations": [
+          {
+            "resource": "/",
+            "methods": [
+              "GET",
+              "POST"
+            ]
+          }
+        ]
+      },
+      {
+        "apiSource": "model-router-decisions",
+        "operations": [
+          {
+            "resource": "/**",
+            "methods": [
+              "GET",
+              "POST"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "llmOperationGroup": {
+    "operationConfigs": [
+      {
+        "apiSource": "model-router-decisions",
+        "llmOperations": [
+          {
+            "resource": "/",
+            "methods": [
+              "POST"
+            ],
+            "model": "gemini-3.5-flash-lite"
+          }
+        ],
+        "llmTokenQuota": {
+          "limit": "1000000",
+          "interval": "1",
+          "timeUnit": "day"
+        },
+        "attributes": [
+          {
+            "name": "tier",
+            "value": "simple"
+          }
+        ]
+      },
+      {
+        "apiSource": "model-router-decisions",
+        "llmOperations": [
+          {
+            "resource": "/",
+            "methods": [
+              "POST"
+            ],
+            "model": "gemini-3.8-flash"
+          }
+        ],
+        "llmTokenQuota": {
+          "limit": "1000000",
+          "interval": "1",
+          "timeUnit": "day"
+        },
+        "attributes": [
+          {
+            "name": "tier",
+            "value": "medium"
+          }
+        ]
+      },
+      {
+        "apiSource": "model-router-decisions",
+        "llmOperations": [
+          {
+            "resource": "/",
+            "methods": [
+              "POST"
+            ],
+            "model": "gemini-4-argon"
+          }
+        ],
+        "llmTokenQuota": {
+          "limit": "1000000",
+          "interval": "1",
+          "timeUnit": "day"
+        },
+        "attributes": [
+          {
+            "name": "tier",
+            "value": "complex"
+          }
+        ]
+      },
+      {
+        "apiSource": "model-router-decisions",
+        "llmOperations": [
+          {
+            "resource": "/**",
+            "methods": [
+              "POST"
+            ],
+            "model": "gemini-3.5-flash-lite"
+          }
+        ],
+        "llmTokenQuota": {
+          "limit": "1000000",
+          "interval": "1",
+          "timeUnit": "day"
+        },
+        "attributes": [
+          {
+            "name": "tier",
+            "value": "simple"
+          }
+        ]
+      },
+      {
+        "apiSource": "model-router-decisions",
+        "llmOperations": [
+          {
+            "resource": "/**",
+            "methods": [
+              "POST"
+            ],
+            "model": "gemini-3.8-flash"
+          }
+        ],
+        "llmTokenQuota": {
+          "limit": "1000000",
+          "interval": "1",
+          "timeUnit": "day"
+        },
+        "attributes": [
+          {
+            "name": "tier",
+            "value": "medium"
+          }
+        ]
+      },
+      {
+        "apiSource": "model-router-decisions",
+        "llmOperations": [
+          {
+            "resource": "/**",
+            "methods": [
+              "POST"
+            ],
+            "model": "gemini-4-argon"
+          }
+        ],
+        "llmTokenQuota": {
+          "limit": "1000000",
+          "interval": "1",
+          "timeUnit": "day"
+        },
+        "attributes": [
+          {
+            "name": "tier",
+            "value": "complex"
+          }
+        ]
+      }
+    ]
+  }
+}

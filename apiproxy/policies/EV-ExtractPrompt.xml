@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables async="false" continueOnError="true" enabled="true" name="EV-ExtractPrompt">
+    <DisplayName>EV-ExtractPrompt</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <Source clearPayload="false">request</Source>
+    <VariablePrefix>req</VariablePrefix>
+    <JSONPayload>
+        <Variable name="prompt" type="string">
+            <JSONPath>$.prompt</JSONPath>
+        </Variable>
+        <Variable name="contents_text" type="string">
+            <JSONPath>$.contents[0].parts[0].text</JSONPath>
+        </Variable>
+        <Variable name="generation_config" type="string">
+            <JSONPath>$.generationConfig</JSONPath>
+        </Variable>
+        <Variable name="stream" type="string">
+            <JSONPath>$.stream</JSONPath>
+        </Variable>
+    </JSONPayload>
+</ExtractVariables>

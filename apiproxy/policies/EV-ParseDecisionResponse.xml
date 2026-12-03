@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables async="false" continueOnError="true" enabled="true" name="EV-ParseDecisionResponse">
+    <DisplayName>EV-ParseDecisionResponse</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <Source clearPayload="false">decisionsResponse</Source>
+    <VariablePrefix>decision</VariablePrefix>
+    <JSONPayload>
+        <Variable name="classification" type="string">
+            <JSONPath>$.answers.complexity.choice</JSONPath>
+        </Variable>
+        <Variable name="confidence" type="string">
+            <JSONPath>$.answers.complexity.confidence</JSONPath>
+        </Variable>
+        <Variable name="probabilities" type="string">
+            <JSONPath>$.answers.complexity.probabilities</JSONPath>
+        </Variable>
+    </JSONPayload>
+</ExtractVariables>

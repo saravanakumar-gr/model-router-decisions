@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceCallout async="false" continueOnError="true" enabled="true" name="SC-CallGeminiDecisions">
+    <DisplayName>SC-CallGeminiDecisions</DisplayName>
+    <Request clearPayload="true" variable="decisionsRequest">
+        <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+        <Set>
+            <Headers>
+                <Header name="Content-Type">application/json</Header>
+            </Headers>
+            <Payload contentType="application/json">{flow.decisions_payload}</Payload>
+            <Verb>POST</Verb>
+        </Set>
+    </Request>
+    <Response>decisionsResponse</Response>
+    <Timeout>15000</Timeout>
+    <HTTPTargetConnection>
+        <Properties>
+            <Property name="connect.timeout.millis">5000</Property>
+            <Property name="io.timeout.millis">15000</Property>
+        </Properties>
+        <Authentication>
+            <GoogleAccessToken>
+                <Scopes>
+                    <Scope>https://www.googleapis.com/auth/generative-language</Scope>
+                    <Scope>https://www.googleapis.com/auth/cloud-platform</Scope>
+                </Scopes>
+            </GoogleAccessToken>
+        </Authentication>
+        <URL>https://generativelanguage.googleapis.com/v1beta/decisions</URL>
+    </HTTPTargetConnection>
+</ServiceCallout>

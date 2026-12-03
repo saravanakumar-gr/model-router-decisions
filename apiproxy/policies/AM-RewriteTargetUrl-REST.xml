@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage async="false" continueOnError="false" enabled="true" name="AM-RewriteTargetUrl-REST">
+    <DisplayName>AM-RewriteTargetUrl-REST</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <Remove>
+        <Headers>
+            <Header name="x-api-key"/>
+            <Header name="Authorization"/>
+        </Headers>
+        <QueryParams>
+            <QueryParam name="stream"/>
+            <QueryParam name="alt"/>
+        </QueryParams>
+    </Remove>
+    <AssignVariable>
+        <Name>flow.model_jsonpath</Name>
+        <Template>$[?(@.attributes[0].name=='tier' &amp;&amp; @.attributes[0].value=='{decision.classification}')].llmOperations[0].model</Template>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.routed.model</Name>
+        <Template>{jsonPath(flow.model_jsonpath,verifyapikey.VA-VerifyAPIKey.apiproduct.developer.llmQuota.filteredConfigs,false)}</Template>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.target_mode</Name>
+        <Value>REST</Value>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>target.copy.pathsuffix</Name>
+        <Value>false</Value>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>target.url</Name>
+        <Template>{target.url}{flow.routed.model}:generateContent</Template>
+    </AssignVariable>
+    <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

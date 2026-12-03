@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy revision="7" name="model-router-decisions">
+    <DisplayName>Model Router Decisions</DisplayName>
+    <Description>100% out-of-the-box Apigee proxy (no JavaScript, no KVM): verifies API key and loads allowed LLM Operations and tier (simple/medium/complex) attributes from the API Product, classifies prompts with Gemini Decisions API (gemini-decision-1), and rewrites a single Vertex AI target URL for both REST and SSE.</Description>
+    <BasePaths>/model-router-decisions</BasePaths>
+    <Policies>
+        <Policy>VA-VerifyAPIKey</Policy>
+        <Policy>EV-ExtractPrompt</Policy>
+        <Policy>AM-BuildDecisionsRequest</Policy>
+        <Policy>SC-CallGeminiDecisions</Policy>
+        <Policy>EV-ParseDecisionResponse</Policy>
+        <Policy>AM-RewriteTargetUrl-REST</Policy>
+        <Policy>AM-RewriteTargetUrl-SSE</Policy>
+        <Policy>RF-ModelNotAllowed</Policy>
+        <Policy>AM-SetResponseHeaders</Policy>
+    </Policies>
+    <ProxyEndpoints>
+        <ProxyEndpoint>default</ProxyEndpoint>
+    </ProxyEndpoints>
+    <TargetEndpoints>
+        <TargetEndpoint>default</TargetEndpoint>
+    </TargetEndpoints>
+</APIProxy>

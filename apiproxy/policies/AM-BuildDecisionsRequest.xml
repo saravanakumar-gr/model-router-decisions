@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage async="false" continueOnError="false" enabled="true" name="AM-BuildDecisionsRequest">
+    <DisplayName>AM-BuildDecisionsRequest</DisplayName>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <AssignVariable>
+        <Name>req.input_text</Name>
+        <Template>{firstnonnull(req.prompt,req.contents_text)}</Template>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.default_gen_config</Name>
+        <Value>{"temperature": 0.3, "maxOutputTokens": 8192}</Value>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.effective_gen_config</Name>
+        <Template>{firstnonnull(req.generation_config,flow.default_gen_config)}</Template>
+    </AssignVariable>
+    <AssignVariable>
+        <Name>flow.decisions_payload</Name>
+        <Template>{
+  "model": "gemini-decision-1",
+  "input": "{escapeJSON(req.input_text)}",
+  "questions": {
+    "complexity": {
+      "type": "choice",
+      "instructions": "Classify the complexity of the user prompt to route it to the most appropriate Gemini model tier.",
+      "criteria": {
+        "simple": "Factual lookups, basic math, greetings, simple definitions, translations, or single-step questions that can be answered concisely.",
+        "medium": "Standard code generation, writing unit tests, text summarization, data transformation, SQL queries, or moderate multi-paragraph explanations.",
+        "complex": "Complex multi-step reasoning, distributed systems or architecture design, deep root-cause debugging, security or cryptographic analysis, or mathematical and algorithmic proofs."
+      }
+    }
+  }
+}</Template>
+    </AssignVariable>
+    <Set>
+        <Headers>
+            <Header name="Content-Type">application/json</Header>
+        </Headers>
+        <Payload contentType="application/json">{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "{escapeJSON(req.input_text)}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {flow.effective_gen_config}
+}</Payload>
+    </Set>
+    <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>
